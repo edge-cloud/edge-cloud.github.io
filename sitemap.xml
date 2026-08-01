@@ -2,15 +2,15 @@
 <urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://www.edge-cloud.net/2020/01/03/securing-your-aws-network/</loc>
-<lastmod>2026-06-09T18:10:24-07:00</lastmod>
+<lastmod>2026-08-01T16:40:56-07:00</lastmod>
 </url>
 <url>
 <loc>https://www.edge-cloud.net/2022/01/01/template/</loc>
-<lastmod>2026-06-09T18:10:24-07:00</lastmod>
+<lastmod>2026-08-01T16:40:56-07:00</lastmod>
 </url>
 <url>
 <loc>https://www.edge-cloud.net/2021/01/01/tgw-ngw-cost-breakeven/</loc>
-<lastmod>2026-06-09T18:10:24-07:00</lastmod>
+<lastmod>2026-08-01T16:40:56-07:00</lastmod>
 </url>
 <url>
 <loc>https://www.edge-cloud.net/2013/05/20/configuring-f5-big-ip-with-vcd/</loc>
@@ -301,6 +301,10 @@
 <lastmod>2026-02-03T00:00:00-08:00</lastmod>
 </url>
 <url>
+<loc>https://www.edge-cloud.net/2026/06/15/ip-address-geolocation/</loc>
+<lastmod>2026-06-15T00:00:00-07:00</lastmod>
+</url>
+<url>
 <loc>https://www.edge-cloud.net/about/</loc>
 </url>
 <url>
@@ -357,5 +361,8 @@
 </url>
 <url>
 <loc>https://www.edge-cloud.net/page15/</loc>
+</url>
+<url>
+<loc>https://www.edge-cloud.net/page16/</loc>
 </url>
 </urlset>

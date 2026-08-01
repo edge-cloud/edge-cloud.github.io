@@ -3,7 +3,7 @@
   <channel>
   <title type="text">Edge Cloud</title>
   <subtitle type="html">On the edge of cloud computing</subtitle>
-  <updated>2026-06-09T18:11:11-07:00</updated>
+  <updated>2026-08-01T16:41:31-07:00</updated>
   <id>https://www.edge-cloud.net/atom.xml</id>
   <author>
     <name>Christian Elsen</name><uri>https://www.edge-cloud.net/about/</uri>
@@ -25,8 +25,8 @@
     <entry>
       <title>Cost considerations for centralized NAT with Transit Gateway</title>
       <id>https://www.edge-cloud.net/2021/01/01/tgw-ngw-cost-breakeven/</id>
-      <updated>2026-06-09T18:10:24-07:00</updated>
-      <published>2026-06-09T18:10:24-07:00</published>
+      <updated>2026-08-01T16:40:56-07:00</updated>
+      <published>2026-08-01T16:40:56-07:00</published>
       <author>
         <name>Christian Elsen</name><uri>https://www.edge-cloud.net/about/</uri>
       </author>
@@ -46,8 +46,8 @@
     <entry>
       <title>Title goes here</title>
       <id>https://www.edge-cloud.net/2022/01/01/template/</id>
-      <updated>2026-06-09T18:10:24-07:00</updated>
-      <published>2026-06-09T18:10:24-07:00</published>
+      <updated>2026-08-01T16:40:56-07:00</updated>
+      <published>2026-08-01T16:40:56-07:00</published>
       <author>
         <name>Christian Elsen</name><uri>https://www.edge-cloud.net/about/</uri>
       </author>
@@ -116,8 +116,8 @@ Math
     <entry>
       <title>Securing your AWS networks</title>
       <id>https://www.edge-cloud.net/2020/01/03/securing-your-aws-network/</id>
-      <updated>2026-06-09T18:10:24-07:00</updated>
-      <published>2026-06-09T18:10:24-07:00</published>
+      <updated>2026-08-01T16:40:56-07:00</updated>
+      <published>2026-08-01T16:40:56-07:00</published>
       <author>
         <name>Christian Elsen</name><uri>https://www.edge-cloud.net/about/</uri>
       </author>
@@ -128,6 +128,29 @@ Math
       <category term="AWS" />
       
       <category term="Network" />
+      
+      
+      <category term="EdgeCloud" />
+      
+    </entry>
+  
+    <entry>
+      <title>IP Address Geolocation - How It Works, Why It Breaks, and What You Can Do About It</title>
+      <id>https://www.edge-cloud.net/2026/06/15/ip-address-geolocation/</id>
+      <updated>2026-06-15T00:00:00-07:00</updated>
+      <published>2026-06-15T00:00:00-07:00</published>
+      <author>
+        <name>Christian Elsen</name><uri>https://www.edge-cloud.net/about/</uri>
+      </author>
+      <link href="https://www.edge-cloud.net/2026/06/15/ip-address-geolocation/" />
+      <summary type="html">A look at how IP address geolocation works, the gaps the IAB&apos;s IP-GEO workshop identified, and how geofeeds help network operators improve accuracy.</summary>
+      <content type="html">IP address geolocation underpins a wide range of Internet services: content localization, geo-restriction enforcement, fraud detection, CDN routing, and regulatory compliance all depend on mapping an IP address to a physical location. Yet the accuracy of these mappings is often poor, and the ecosystem for maintaining them is fragmented. The Internet Architecture Board (IAB) convened a dedicated workshop on IP geolocation in December 2025. The resulting report confirms what many network operators have experienced firsthand:...</content>
+      
+      <category term="AWS" />
+      
+      <category term="Network" />
+      
+      <category term="Cloud" />
       
       
       <category term="EdgeCloud" />
@@ -296,31 +319,6 @@ Part 2: Registration Services
       <category term="Network" />
       
       <category term="Route-53" />
-      
-      
-      <category term="EdgeCloud" />
-      
-    </entry>
-  
-    <entry>
-      <title>URL Redirect with Amazon CloudFront and Amazon Route 53</title>
-      <id>https://www.edge-cloud.net/2023/03/20/http-redirect-with-cloudfront/</id>
-      <updated>2023-03-20T00:00:00-07:00</updated>
-      <published>2023-03-20T00:00:00-07:00</published>
-      <author>
-        <name>Christian Elsen</name><uri>https://www.edge-cloud.net/about/</uri>
-      </author>
-      <link href="https://www.edge-cloud.net/2023/03/20/http-redirect-with-cloudfront/" />
-      <summary type="html">How to use Amazon CloudFront and Amazon Route 53 to perform a URL redirect, e.g. from http://about.example.com to http://www.example.com/about.</summary>
-      <content type="html">A URL redirect, also called URL forwarding, allows you to make a web page available under more than one URL. When a web browser attempts to open a URL that has been redirected, a page with a different URL is opened. This is also indicated in the web browser itself by showing the new URL in the navigation bar. As an example: You might enter the URL https://about.example.com into the browser and be redirected to...</content>
-      
-      <category term="AWS" />
-      
-      <category term="Network" />
-      
-      <category term="CloudFront" />
-      
-      <category term="Web" />
       
       
       <category term="EdgeCloud" />

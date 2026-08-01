@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.24.0 by Michael Rose
+  Copyright 2013-2020 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+--><html lang="en" class="no-js">
+  <head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>IP Address Geolocation - How It Works, Why It Breaks, and What You Can Do About It - Edge Cloud</title>
+<meta name="description" content="A look at how IP address geolocation works, the gaps the IAB’s IP-GEO workshop identified, and how geofeeds help network operators improve accuracy.">
+
+
+  <meta name="author" content="Christian Elsen">
+  
+  <meta property="article:author" content="Christian Elsen">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Edge Cloud">
+<meta property="og:title" content="IP Address Geolocation - How It Works, Why It Breaks, and What You Can Do About It">
+<meta property="og:url" content="https://www.edge-cloud.net/2026/06/15/ip-address-geolocation/">
+
+
+  <meta property="og:description" content="A look at how IP address geolocation works, the gaps the IAB’s IP-GEO workshop identified, and how geofeeds help network operators improve accuracy.">
+
+
+
+  <meta property="og:image" content="https://www.edge-cloud.net/content/uploads/2026/06/title-ip-geolocation.png">
+
+
+
+  <meta name="fediverse:creator" content="@chriselsen@mastodon.social">
+
+
+
+  <meta property="article:published_time" content="2026-06-15T00:00:00-07:00">
+
+
+
+
+
+  
+
+  
+
+
+<link rel="canonical" href="https://www.edge-cloud.net/2026/06/15/ip-address-geolocation/">
+
+
+
+
+
+
+
+  <meta name="google-site-verification" content="ZPKuOb9ie7OuRgxLoRK2REKxFW6bC0_7VaNFcTNQQxM">
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Edge Cloud Feed">
+  <link href="/feed.json" type="application/json" rel="alternate" title="Edge Cloud JSON Feed">
+
+
+<!-- https://t.co/dKP3o1e -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  window.enable_copy_code_button = true;
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/fontawesome/css/all.min.css">
+<noscript><link rel="stylesheet" href="/assets/css/fontawesome/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+<link rel="manifest" href="/assets/images/site.webmanifest">
+<link rel="mask-icon" href="/assets/images/safari-pinned-tab.svg" color="#5bbad5">
+<link rel="shortcut icon" href="/assets/images/favicon.ico">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="msapplication-config" content="/assets/images/browserconfig.xml">
+<meta name="theme-color" content="#ffffff">
+
+<link rel="preload" href="/assets/js/main.min.js" as="script">
+<link rel="preload" href="/assets/js/lazysizes.min.js" as="script">
+
+<link rel="preload" href="/assets/css/main.css" as="style">
+<link rel="preload" href="/assets/css/fontawesome/css/all.min.css" as="style">
+
+<script>
+  (function() {
+    var palette = localStorage.getItem("palette") || "auto";
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var shouldUseDark = palette === "dark" || (palette === "auto" && prefersDark);
+    
+    document.documentElement.setAttribute("data-palette", palette);
+    
+    if (shouldUseDark) {
+      document.documentElement.classList.add("dark");
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.id = "dark-theme-style";
+      link.href = "/assets/css/dark.css";
+      document.head.appendChild(link);
+    }
+  })();
+</script>
+
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
+<link rel="dns-prefetch" href="http://5xvqigedj8-dsn.algolia.net">
+
+<link rel="preconnnect" href="https://www.google-analytics.com">
+<link rel="preconnnect" href="https://5xvqigedj8-dsn.algolia.net">
+
+
+<!-- end custom head snippets -->
+  </head>
+
+  <body class="layout--single">
+    <nav class="skip-links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="/assets/images/edgecloud.png" alt=" On the edge of cloud computing"></a>
+        
+        <a class="site-title" href="/">
+           On the edge of cloud computing
+          
+        </a>
+        <ul class="visible-links">
+<li class="masthead__menu-item">
+              <a href="/">Home</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/tags/#aws">AWS</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/tags/#ipv6">IPv6</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/tags/">Tags</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/about/">About</a>
+            </li>
+</ul>
+        
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">Toggle search</span>
+          <i class="fas fa-search"></i>
+        </button>
+        <button id="theme-toggle" type="button">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+          <i class="fas fa-sun"></i>
+          <i class="fas fa-moon"></i>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+<div id="main" role="main">
+  
+  <div class="sidebar sticky">
+  
+
+
+<div itemscope itemtype="https://schema.org/Person" class="h-card">
+
+  
+    <div class="author__avatar">
+      <a href="https://www.edge-cloud.net/">
+        <img src="/assets/images/chriselsen.jpg" alt="Christian Elsen" itemprop="image" class="u-photo">
+      </a>
+    </div>
+  
+
+  <div class="author__content">
+    <h3 class="author__name p-name" itemprop="name">
+      <a class="u-url" rel="me" href="https://www.edge-cloud.net/" itemprop="url">Christian Elsen</a>
+    </h3>
+    
+      <div class="author__bio p-note" itemprop="description">
+        <p>Technology Generalist</p>
+
+      </div>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">About</button>
+    <ul class="author__urls social-icons">
+      
+
+      
+        
+          
+            <li><a href="https://www.newzealand.com/int/te-anau/" rel="nofollow noopener noreferrer" target="_blank">
+            
+              <i class="fas fa-fw fa-map-marker-alt" aria-hidden="true"></i>
+            
+            <span class="label">Aotearoa</span></a></li>
+          
+        
+          
+            <li><a href="https://chris.elsen.xyz" rel="nofollow noopener noreferrer" target="_blank">
+            
+              <i class="fas fa-fw fa-link" aria-hidden="true"></i>
+            
+            <span class="label">Website</span></a></li>
+          
+        
+          
+            <li><a href="https://mastodon.social/@chriselsen" rel="nofollow noopener noreferrer" target="_blank">
+            
+              <i class="fab fa-fw fa-mastodon" aria-hidden="true"></i>
+            
+            <span class="label">Mastodon</span></a></li>
+          
+        
+          
+            <li><a href="https://bsky.app/profile/edge-cloud.net" rel="nofollow noopener noreferrer me" itemprop="sameAs" target="_blank">
+            
+              <i class="fab fa-fw fa-bluesky" aria-hidden="true"></i>
+            
+            <span class="label">Bluesky</span></a></li>
+          
+        
+          
+            <li><a href="https://www.youtube.com/@EdgeCloud" rel="nofollow noopener noreferrer me" itemprop="sameAs" target="_blank">
+            
+              <i class="fab fa-fw fa-youtube" aria-hidden="true"></i>
+            
+            <span class="label">YouTube</span></a></li>
+          
+        
+          
+            <li><a href="https://www.linkedin.com/in/christianelsen/" rel="nofollow noopener noreferrer" target="_blank">
+            
+              <i class="fab fa-fw fa-linkedin" aria-hidden="true"></i>
+            
+            <span class="label">LinkedIn</span></a></li>
+          
+        
+          
+            <li><a href="https://github.com/chriselsen/" rel="nofollow noopener noreferrer" target="_blank">
+            
+              <i class="fab fa-fw fa-github" aria-hidden="true"></i>
+            
+            <span class="label">GitHub</span></a></li>
+          
+        
+          
+            <li><a href="https://as213151.net/" rel="nofollow noopener noreferrer" target="_blank">
+            
+              <i class="fas fa-fw fa-network-wired" aria-hidden="true"></i>
+            
+            <span class="label">AS213151</span></a></li>
+          
+        
+          
+            <li><a href="https://www.buymeacoffee.com/chriselsen/" rel="nofollow noopener noreferrer" target="_blank">
+            
+              <i class="fas fa-fw fa-coffee" aria-hidden="true"></i>
+            
+            <span class="label">Buy me a coffee</span></a></li>
+          
+        
+          
+            <li><a href="https://www.paypal.com/paypalme/christianelsen" rel="nofollow noopener noreferrer" target="_blank">
+            
+              <i class="fab fa-fw fa-paypal" style="color: #253B80;" aria-hidden="true"></i>
+            
+            <span class="label">PayPal Me</span></a></li>
+          
+        
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="IP Address Geolocation - How It Works, Why It Breaks, and What You Can Do About It">
+    <meta itemprop="description" content="A look at how IP address geolocation works, the gaps the IAB’s IP-GEO workshop identified, and how geofeeds help network operators improve accuracy.">
+    <meta itemprop="datePublished" content="2026-06-15T00:00:00-07:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://www.edge-cloud.net/2026/06/15/ip-address-geolocation/" class="u-url" itemprop="url">IP Address Geolocation - How It Works, Why It Breaks, and What You Can Do About It
+</a>
+          </h1>
+          
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-06-15T00:00:00-07:00">June 15, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-clock" aria-hidden="true"></i>
+        
+          10 minute read
+        
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+    <span class="page__meta-tags"></span>
+      <i class="fas fa-tags" aria-hidden="true"></i>  
+      #AWS, #Network, #Cloud
+    
+    
+    
+  </p>
+
+
+        </header>
+      
+
+      
+
+
+
+
+
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right sticky">
+            <nav class="toc">
+              <header><h4 class="nav__title">
+<i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu">
+<li>
+<a href="#how-ip-geolocation-works">How IP Geolocation Works</a><ul>
+<li><a href="#the-basic-idea">The Basic Idea</a></li>
+<li><a href="#where-the-data-comes-from">Where the Data Comes From</a></li>
+<li><a href="#the-core-assumption-that-doesnt-always-hold">The Core Assumption That Doesn’t Always Hold</a></li>
+</ul>
+</li>
+<li>
+<a href="#what-the-iab-workshop-found">What the IAB Workshop Found</a><ul>
+<li><a href="#accuracy-gaps-are-widespread">Accuracy Gaps Are Widespread</a></li>
+<li><a href="#geofeeds-are-underutilized-and-often-incomplete">Geofeeds Are Underutilized and Often Incomplete</a></li>
+<li><a href="#the-ecosystem-has-misaligned-incentives">The Ecosystem Has Misaligned Incentives</a></li>
+<li><a href="#large-networks-are-a-special-case">Large Networks Are a Special Case</a></li>
+</ul>
+</li>
+<li>
+<a href="#geofeeds-the-operators-tool">Geofeeds: The Operator’s Tool</a><ul>
+<li><a href="#what-is-a-geofeed">What Is a Geofeed?</a></li>
+<li><a href="#aws-geolocation-a-specific-problem">AWS Geolocation: A Specific Problem</a></li>
+</ul>
+</li>
+<li>
+<a href="#two-open-source-projects">Two Open-Source Projects</a><ul>
+<li><a href="#aws-geofeed-building-a-detailed-geofeed-for-as16509">AWS-Geofeed: Building a Detailed Geofeed for AS16509</a></li>
+<li><a href="#geofeed-monitor-validating-geofeed-accuracy">Geofeed-Monitor: Validating Geofeed Accuracy</a></li>
+<li><a href="#problems-with-unlocode-as-a-location-reference">Problems With UN/LOCODE as a Location Reference</a></li>
+</ul>
+</li>
+<li><a href="#why-this-matters">Why This Matters</a></li>
+<li><a href="#summary">Summary</a></li>
+</ul>
+
+            </nav>
+          </aside>
+        
+        <p>IP address geolocation underpins a wide range of Internet services: content localization, geo-restriction enforcement, fraud detection, CDN routing, and regulatory compliance all depend on mapping an IP address to a physical location. Yet the accuracy of these mappings is often poor, and the ecosystem for maintaining them is fragmented.</p>
+
+<p>The Internet Architecture Board (IAB) convened a dedicated <a href="https://datatracker.ietf.org/doc/draft-iab-ip-geo-workshop-report/" rel="external nofollow noopener" target="_blank">workshop on IP geolocation</a> in December 2025. The resulting report confirms what many network operators have experienced firsthand: the signals are imperfect, adoption of self-reported mechanisms is uneven, and there’s meaningful room for improvement.</p>
+
+<p>This post covers how IP geolocation works today, what the IAB workshop identified as the key gaps, and what operators can do about it, with a focus on geofeeds and two open-source projects I’ve built around them.</p>
+
+<h1 id="how-ip-geolocation-works">How IP Geolocation Works</h1>
+
+<h2 id="the-basic-idea">The Basic Idea</h2>
+
+<p>When a server receives a connection from an IP address, it can query a geolocation database to retrieve a mapping of that address to a physical location, typically a country, region, and city. The consuming application then acts on that location: showing localized content, blocking access to geo-restricted material, or routing the request to the nearest server. Figure 1 shows this end-to-end flow.</p>
+
+<figure class="">
+
+
+
+
+
+
+
+
+<a href="/content/uploads/2026/06/ip-geolocation-flow.png" title="Figure 1: End-to-end IP geolocation lookup flow, from client request to location response " class="image-popup">
+<picture>
+  <source width="1183" height="461" type="image/webp" data-srcset="        /content/resized/2026/06/ip-geolocation-flow-320.webp 320w,         /content/resized/2026/06/ip-geolocation-flow-384.webp 384w,         /content/resized/2026/06/ip-geolocation-flow-512.webp 512w,         /content/resized/2026/06/ip-geolocation-flow-683.webp 683w,         /content/resized/2026/06/ip-geolocation-flow-800.webp 800w,         /content/resized/2026/06/ip-geolocation-flow-960.webp 960w,  /content/uploads/2026/06/ip-geolocation-flow.webp 1183w" sizes="1183px"></source>
+  <source width="1183" height="461" data-srcset="    /content/resized/2026/06/ip-geolocation-flow-320.png 320w,     /content/resized/2026/06/ip-geolocation-flow-384.png 384w,     /content/resized/2026/06/ip-geolocation-flow-512.png 512w,     /content/resized/2026/06/ip-geolocation-flow-683.png 683w,     /content/resized/2026/06/ip-geolocation-flow-800.png 800w,     /content/resized/2026/06/ip-geolocation-flow-960.png 960w,  /content/uploads/2026/06/ip-geolocation-flow.png 1183w" sizes="1183px"></source>
+  <img src="/content/resized/2026/06/ip-geolocation-flow-320.png" data-src="/content/uploads/2026/06/ip-geolocation-flow.png" class="blur-up lazyautosizes lazyload" width="1183" height="461" alt="Figure 1: End-to-end IP geolocation lookup flow, from client request to location response ">
+</picture>
+</a>
+
+
+
+  <figcaption>Figure 1: End-to-end IP geolocation lookup flow, from client request to location response
+</figcaption>
+
+</figure>
+
+<h2 id="where-the-data-comes-from">Where the Data Comes From</h2>
+
+<p>Geolocation databases are built from a mix of signals:</p>
+
+<ul>
+  <li>
+<strong>Geofeeds</strong> (<a href="https://www.rfc-editor.org/rfc/rfc8805" rel="external nofollow noopener" target="_blank">RFC 8805</a>): CSV-formatted files that network operators publish to declare the location of their IP prefixes. <a href="https://www.rfc-editor.org/rfc/rfc9632" rel="external nofollow noopener" target="_blank">RFC 9632</a> defines how to discover and authenticate these feeds using the Routing Policy Specification Language (RPSL) <code class="language-plaintext highlighter-rouge">inetnum:</code> class.</li>
+  <li>
+<strong>RIR registration data</strong>: IP address block assignments from regional internet registries (ARIN, RIPE, APNIC, LACNIC, AFRINIC) include address and contact information that can be used as a rough location signal.</li>
+  <li>
+<strong>Passive measurement</strong>: Latency probes, traceroutes, and BGP topology data can infer location by triangulation.</li>
+  <li>
+<strong>User-reported signals</strong>: Explicit location grants, GPS data, and Wi-Fi positioning can supplement IP-based guesses.</li>
+  <li>
+<strong>Commercial intelligence</strong>: Geolocation providers layer in additional signals like reputation scores, VPN/proxy detection, and confidence ratings.</li>
+</ul>
+
+<p>Most applications don’t consume geofeeds directly. Instead, they subscribe to a commercial geolocation provider (MaxMind, IPinfo, IP2Location, DB-IP) which aggregates all of these signals and exposes a simple lookup API.</p>
+
+<h2 id="the-core-assumption-that-doesnt-always-hold">The Core Assumption That Doesn’t Always Hold</h2>
+
+<p>The IAB workshop report highlights a fundamental architectural issue: current IP geolocation mechanisms generally assume a single, stable location is associated with an IP address. That assumption breaks in several common scenarios, illustrated in Figure 2:</p>
+
+<ul>
+  <li>
+<strong>Cellular networks</strong>: IP addresses are assigned dynamically from pools and may be shared across a wide geographic area.</li>
+  <li>
+<strong>Satellite networks</strong>: Starlink or Amazon Leo, for example, may use an IP address registered in one country while the user terminal is physically in another.</li>
+  <li>
+<strong>NAT and CGNAT</strong>: Carrier-grade NAT means many users at different locations share a single public IP.</li>
+  <li>
+<strong>Anycast</strong>: Cloud providers and CDNs advertise the same IP prefix from multiple locations globally. A geolocation database might map the prefix to a single city even though traffic is actually served from dozens of PoPs.</li>
+</ul>
+
+<figure class="">
+
+
+
+
+
+
+
+
+<a href="/content/uploads/2026/06/ip-geolocation-edge-cases.png" title="Figure 2: Four scenarios where the assumption of a single stable IP location breaks down " class="image-popup">
+<picture>
+  <source width="1141" height="781" type="image/webp" data-srcset="        /content/resized/2026/06/ip-geolocation-edge-cases-320.webp 320w,         /content/resized/2026/06/ip-geolocation-edge-cases-384.webp 384w,         /content/resized/2026/06/ip-geolocation-edge-cases-512.webp 512w,         /content/resized/2026/06/ip-geolocation-edge-cases-683.webp 683w,         /content/resized/2026/06/ip-geolocation-edge-cases-800.webp 800w,         /content/resized/2026/06/ip-geolocation-edge-cases-960.webp 960w,  /content/uploads/2026/06/ip-geolocation-edge-cases.webp 1141w" sizes="1141px"></source>
+  <source width="1141" height="781" data-srcset="    /content/resized/2026/06/ip-geolocation-edge-cases-320.png 320w,     /content/resized/2026/06/ip-geolocation-edge-cases-384.png 384w,     /content/resized/2026/06/ip-geolocation-edge-cases-512.png 512w,     /content/resized/2026/06/ip-geolocation-edge-cases-683.png 683w,     /content/resized/2026/06/ip-geolocation-edge-cases-800.png 800w,     /content/resized/2026/06/ip-geolocation-edge-cases-960.png 960w,  /content/uploads/2026/06/ip-geolocation-edge-cases.png 1141w" sizes="1141px"></source>
+  <img src="/content/resized/2026/06/ip-geolocation-edge-cases-320.png" data-src="/content/uploads/2026/06/ip-geolocation-edge-cases.png" class="blur-up lazyautosizes lazyload" width="1141" height="781" alt="Figure 2: Four scenarios where the assumption of a single stable IP location breaks down ">
+</picture>
+</a>
+
+
+
+  <figcaption>Figure 2: Four scenarios where the assumption of a single stable IP location breaks down
+</figcaption>
+
+</figure>
+
+<h1 id="what-the-iab-workshop-found">What the IAB Workshop Found</h1>
+
+<p>The <a href="https://datatracker.ietf.org/doc/draft-iab-ip-geo-workshop-report/" rel="external nofollow noopener" target="_blank">IAB IP-GEO workshop</a>, held December 3-5, 2025, gathered researchers, network operators, geolocation providers, and application developers to take stock of the state of IP geolocation. A few themes stood out.</p>
+
+<h2 id="accuracy-gaps-are-widespread">Accuracy Gaps Are Widespread</h2>
+
+<p>Different providers don’t agree on mappings. Even when they do agree, that doesn’t guarantee accuracy. The workshop noted that confidence levels aren’t expressed in any standard format in geofeeds, so ambiguity is hidden from consumers.</p>
+
+<h2 id="geofeeds-are-underutilized-and-often-incomplete">Geofeeds Are Underutilized and Often Incomplete</h2>
+
+<p>Geofeeds are the primary self-reported mechanism for operators to influence how their IP space gets located. But adoption is uneven. Many operators, especially smaller ISPs, haven’t published geofeeds at all. For those that have, the data can be stale or inconsistent.</p>
+
+<h2 id="the-ecosystem-has-misaligned-incentives">The Ecosystem Has Misaligned Incentives</h2>
+
+<p>Geolocation providers compete on accuracy but don’t have a clear mechanism to receive corrections from operators. Operators can publish geofeeds but have no guarantee that providers will consume them. Applications consume provider data but have no visibility into confidence or freshness. The workshop identified this as a structural ecosystem problem, not just a technical one.</p>
+
+<h2 id="large-networks-are-a-special-case">Large Networks Are a Special Case</h2>
+
+<p>For major cloud providers like AWS, the geolocation challenge is particularly acute. AWS operates from dozens of regions and hundreds of edge locations worldwide, advertises addresses via anycast, and uses network border groups as the unit for IP prefix advertisement. The public <code class="language-plaintext highlighter-rouge">ip-ranges.json</code> file lists prefixes by region name, but that name is a logical identifier, not a precise geographic location.</p>
+
+<h1 id="geofeeds-the-operators-tool">Geofeeds: The Operator’s Tool</h1>
+
+<h2 id="what-is-a-geofeed">What Is a Geofeed?</h2>
+
+<p>A geofeed, as defined in <a href="https://www.rfc-editor.org/rfc/rfc8805" rel="external nofollow noopener" target="_blank">RFC 8805</a>, is a CSV file that a network operator publishes at a stable URL. Each row maps an IP prefix to a location using ISO 3166 country and subdivision codes, plus an optional city name:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code># IANA-compliant geofeed
+2001:db8::/32,US,US-VA,Ashburn,
+203.0.113.0/24,DE,DE-HE,Frankfurt,
+</code></pre></div></div>
+
+<p>RFC 9632 additionally defines how to register the geofeed URL in RIR whois records and authenticate it with RPKI, so that consumers can discover and verify it without relying on out-of-band coordination. Figure 3 shows the full publication and discovery chain.</p>
+
+<figure class="">
+
+
+
+
+
+
+
+
+<a href="/content/uploads/2026/06/geofeed-publication-chain.png" title="Figure 3: Geofeed publication and discovery chain from network operator to geolocation provider (RFC 8805 / RFC 9632) " class="image-popup">
+<picture>
+  <source type="image/webp" data-srcset="        /content/resized/2026/06/geofeed-publication-chain-320.webp 320w,         /content/resized/2026/06/geofeed-publication-chain-384.webp 384w,         /content/resized/2026/06/geofeed-publication-chain-512.webp 512w,         /content/resized/2026/06/geofeed-publication-chain-683.webp 683w,         /content/resized/2026/06/geofeed-publication-chain-800.webp 800w,         /content/resized/2026/06/geofeed-publication-chain-960.webp 960w, " sizes="1321px"></source>
+  <source data-srcset="    /content/resized/2026/06/geofeed-publication-chain-320.png 320w,     /content/resized/2026/06/geofeed-publication-chain-384.png 384w,     /content/resized/2026/06/geofeed-publication-chain-512.png 512w,     /content/resized/2026/06/geofeed-publication-chain-683.png 683w,     /content/resized/2026/06/geofeed-publication-chain-800.png 800w,     /content/resized/2026/06/geofeed-publication-chain-960.png 960w, " sizes="1321px"></source>
+  <img src="/content/resized/2026/06/geofeed-publication-chain-320.png" data-src="/content/uploads/2026/06/geofeed-publication-chain.png" class="blur-up lazyautosizes lazyload" alt="Figure 3: Geofeed publication and discovery chain from network operator to geolocation provider (RFC 8805 / RFC 9632) ">
+</picture>
+</a>
+
+
+
+  <figcaption>Figure 3: Geofeed publication and discovery chain from network operator to geolocation provider (RFC 8805 / RFC 9632)
+</figcaption>
+
+</figure>
+
+<p>Geofeeds are the most direct lever network operators have over how their IP space gets located. Publishing an accurate geofeed doesn’t guarantee every provider will pick it up immediately, but it establishes the operator’s authoritative claim.</p>
+
+<h2 id="aws-geolocation-a-specific-problem">AWS Geolocation: A Specific Problem</h2>
+
+<p>AWS publishes its IP ranges via <a href="https://ip-ranges.amazonaws.com/ip-ranges.json" rel="external nofollow noopener" target="_blank">ip-ranges.json</a>, which includes region identifiers like <code class="language-plaintext highlighter-rouge">us-east-1</code> or <code class="language-plaintext highlighter-rouge">ap-southeast-1</code>. These identifiers don’t directly map to geographic coordinates. While some region names include a city hint (e.g., <code class="language-plaintext highlighter-rouge">Europe (Frankfurt)</code> maps to Frankfurt, Germany), others don’t: <code class="language-plaintext highlighter-rouge">us-east-1</code> is “US East (N. Virginia)” but what city exactly? What subdivision?</p>
+
+<p>Additionally, AWS’s own official geofeed (<a href="https://ip-ranges.amazonaws.com/geo-ip-feed.csv" rel="external nofollow noopener" target="_blank">geo-ip-feed.csv</a>) covers only a subset of prefixes and doesn’t include the finer-grained location detail that RFC 8805 supports.</p>
+
+<h1 id="two-open-source-projects">Two Open-Source Projects</h1>
+
+<p>To help address the AWS geolocation gap, I’ve built two open-source tools.</p>
+
+<h2 id="aws-geofeed-building-a-detailed-geofeed-for-as16509">AWS-Geofeed: Building a Detailed Geofeed for AS16509</h2>
+
+<p>The <i class="fab fa-github"></i> <a href="https://github.com/chriselsen/AWS-Geofeed" rel="external nofollow noopener" target="_blank">AWS-Geofeed</a> project generates a complete, RFC 8805-compliant geofeed for AWS (AS16509) by ingesting the <code class="language-plaintext highlighter-rouge">ip-ranges.json</code> file and applying a manually curated location mapping.</p>
+
+<p>The key challenge is converting AWS region identifiers into RFC 8805-compliant location tuples. For <code class="language-plaintext highlighter-rouge">eu-central-1</code> (“Europe (Frankfurt)”), this is straightforward: <code class="language-plaintext highlighter-rouge">DE,DE-HE,Frankfurt am Main,</code>. For <code class="language-plaintext highlighter-rouge">us-east-1</code> (“US East (N. Virginia)”), it requires additional research (AWS blog posts, job postings, publicly available network data) to pin down the specific locality. In this case that’s Ashburn, Virginia.</p>
+
+<p>Mapping is done at the level of <strong>Network Border Groups</strong>, which are the units AWS uses to advertise IP addresses. Prefixes within a Network Border Group don’t move between groups, so the mapping stays stable even as AWS adds new prefixes.</p>
+
+<p>Updates are triggered automatically via Amazon SNS when AWS makes changes to <code class="language-plaintext highlighter-rouge">ip-ranges.json</code>, keeping the geofeed current.</p>
+
+<h2 id="geofeed-monitor-validating-geofeed-accuracy">Geofeed-Monitor: Validating Geofeed Accuracy</h2>
+
+<p>Publishing a geofeed is only half the problem. The other half is knowing whether the location claims are actually accurate, and whether they’re being picked up by geolocation providers.</p>
+
+<p>The <i class="fab fa-github"></i> <a href="https://github.com/chriselsen/Geofeed-Monitor" rel="external nofollow noopener" target="_blank">Geofeed-Monitor</a> project does exactly that. It monitors multiple geofeeds, including the official AWS feed, Google Cloud, Microsoft, Starlink, and the AWS-Geofeed above, and validates them across several dimensions:</p>
+
+<ul>
+  <li>
+<strong>Cross-provider comparison</strong>: Fetches geofeed CSVs and compares the claimed location against MaxMind GeoLite2, IPinfo Lite, IP2Location Lite, and DB-IP to surface discrepancies.</li>
+  <li>
+<strong>Location name validation</strong>: Checks each city against the GeoNames cities1000 dataset, with diacritic- and case-insensitive matching to handle alternate spellings (e.g. “München” / “Munich”).</li>
+  <li>
+<strong>Routing visibility</strong>: Validates each prefix against RIPE RIS whois dumps to confirm it’s actually visible in the global routing table.</li>
+  <li>
+<strong>RIR geofeed registration</strong>: Checks whether each prefix has a geofeed URL registered in RIR whois (per RFC 9092/9632) and compares it to the monitored feed URL.</li>
+  <li>
+<strong>Alerting</strong>: Sends Slack alerts when locations are added or removed, accuracy drops, prefixes become unrouted, or embargo-listed countries appear in a feed.</li>
+  <li>
+<strong>Change timestamps</strong>: Records when the RFC 8805 source was last modified and when each geolocation provider last updated its data for a given prefix. This makes it possible to measure how long providers take to incorporate a geofeed change, or whether they’re consuming geofeeds (RFC 8805 / RFC 9632) at all.</li>
+</ul>
+
+<p>Live reports are published via GitHub Pages at <a href="https://chriselsen.github.io/Geofeed-Monitor/" rel="external nofollow noopener" target="_blank">https://chriselsen.github.io/Geofeed-Monitor/</a> and refreshed daily. Figure 4 shows an example of the per-feed summary landing page.</p>
+
+<figure class="">
+
+
+
+
+
+
+
+
+<a href="/content/uploads/2026/06/geofeed-monitor-dashboard.png" title="Figure 4: Geofeed-Monitor landing page showing per-feed accuracy and routing summary cards " class="image-popup">
+<picture>
+  <source width="951" height="940" type="image/webp" data-srcset="        /content/resized/2026/06/geofeed-monitor-dashboard-320.webp 320w,         /content/resized/2026/06/geofeed-monitor-dashboard-384.webp 384w,         /content/resized/2026/06/geofeed-monitor-dashboard-512.webp 512w,         /content/resized/2026/06/geofeed-monitor-dashboard-683.webp 683w,         /content/resized/2026/06/geofeed-monitor-dashboard-800.webp 800w,  /content/uploads/2026/06/geofeed-monitor-dashboard.webp 951w" sizes="951px"></source>
+  <source width="951" height="940" data-srcset="    /content/resized/2026/06/geofeed-monitor-dashboard-320.png 320w,     /content/resized/2026/06/geofeed-monitor-dashboard-384.png 384w,     /content/resized/2026/06/geofeed-monitor-dashboard-512.png 512w,     /content/resized/2026/06/geofeed-monitor-dashboard-683.png 683w,     /content/resized/2026/06/geofeed-monitor-dashboard-800.png 800w,  /content/uploads/2026/06/geofeed-monitor-dashboard.png 951w" sizes="951px"></source>
+  <img src="/content/resized/2026/06/geofeed-monitor-dashboard-320.png" data-src="/content/uploads/2026/06/geofeed-monitor-dashboard.png" class="blur-up lazyautosizes lazyload" width="951" height="940" alt="Figure 4: Geofeed-Monitor landing page showing per-feed accuracy and routing summary cards ">
+</picture>
+</a>
+
+
+
+  <figcaption>Figure 4: Geofeed-Monitor landing page showing per-feed accuracy and routing summary cards
+</figcaption>
+
+</figure>
+
+<p>This kind of continuous monitoring matters for a few reasons. Geofeed data goes stale as AWS adds, changes, or retires prefixes. Geolocation providers update their databases on different schedules, so accuracy can drift. And the gap between what an operator claims and what providers actually serve to applications is rarely visible without explicit measurement.</p>
+
+<h2 id="problems-with-unlocode-as-a-location-reference">Problems With UN/LOCODE as a Location Reference</h2>
+
+<p>RFC 8805 recommends using <a href="https://unece.org/trade/uncefal/unlocode" rel="external nofollow noopener" target="_blank">UN/LOCODE</a> city names for the optional city field in geofeeds. In practice, we’ve found this creates several issues that make both geofeed creation and validation harder than they should be:</p>
+
+<ul>
+  <li>
+<strong>Local names instead of English names:</strong> UN/LOCODE consistently uses local-language names for locations: “München” instead of “Munich”, “Warszawa” instead of “Warsaw”, “Köln” instead of “Cologne”. Most geolocation providers use English names in their databases. This mismatch makes mapping from a provider’s city name to an RFC 8805-compliant geofeed entry cumbersome, and makes validating a geofeed against provider data equally painful, since a string comparison will always fail for these cities.</li>
+  <li>
+<strong>Missing locations:</strong> The UN/LOCODE database has notable gaps. For example, <a href="https://en.wikipedia.org/wiki/Zhongwei" rel="external nofollow noopener" target="_blank">Zhongwei</a>, a Chinese city with over 1 million inhabitants, is not included. When an operator needs to declare a prefix located in such a city, there is no compliant UN/LOCODE value to use.</li>
+  <li>
+<strong>Typos revealing manual maintenance:</strong> Some geofeeds contain city names with obvious typos, for instance “Santaclara” instead of “Santa Clara”. Errors like these strongly suggest that the geofeed data is maintained manually rather than through an automated pipeline that would normalize names against a canonical source. If simple city names are misspelled, what confidence can we have in the prefix-to-location mappings themselves?</li>
+  <li>
+<strong>Airport code misuse:</strong> Some operators appear to use airport codes as internal identifiers for locations, for example using “TPE” to represent Taipei, Taiwan. The problem arises when mapping these to UN/LOCODE regions: the airport’s actual location may differ from the city center. In the case of Taipei, Taiwan Taoyuan International Airport is in the city of Taoyuan, which is a different administrative region (Taoyuan City) than Taipei itself (Taipei City). When the geofeed uses the airport’s region rather than the city’s region, the resulting subdivision code is wrong.</li>
+  <li>
+<strong>City-state confusion:</strong> For city-states and small countries like Bahrain, some geofeeds use the country name as the city name, listing “Bahrain” rather than specifying an actual city like Manama (the capital). While technically unambiguous for very small countries, this pattern is inconsistent with how UN/LOCODE works and breaks validation against city databases like GeoNames.</li>
+</ul>
+
+<p class="notice--info"><strong>Note:</strong> These issues are not hypothetical. They were encountered while building the location validation in Geofeed-Monitor and directly affect the ability to cross-reference geofeed claims against geolocation provider data.</p>
+
+<h1 id="why-this-matters">Why This Matters</h1>
+
+<p>Inaccurate IP geolocation has real consequences:</p>
+
+<ul>
+  <li>Users in one country getting served content licensed for another</li>
+  <li>Fraud detection systems flagging legitimate transactions based on wrong location data</li>
+  <li>CDN traffic being routed to a suboptimal server because the anycast prefix is mapped to the wrong region</li>
+  <li>Compliance systems making incorrect determinations about where data is being accessed from</li>
+</ul>
+
+<p>The IAB workshop identified geofeeds as the most actionable near-term mechanism for improving accuracy. They’re simple to publish, open-standard, and give operators direct authorship over how their address space gets located. The gap is largely one of adoption and tooling.</p>
+
+<p>If you operate IP address space, especially if you’re running cloud infrastructure, a CDN, or any kind of network with geographically distributed presence, publishing a well-maintained geofeed is one of the highest-leverage things you can do to improve the accuracy of the ecosystem.</p>
+
+<h1 id="summary">Summary</h1>
+
+<p>IP geolocation is widely used but often inaccurate, with structural challenges the IAB’s December 2025 IP-GEO workshop laid out clearly. Geofeeds (RFC 8805, RFC 9632) are the operator-controlled mechanism for improving accuracy, though practical issues with UN/LOCODE as a location reference make compliant geofeed creation and validation harder than the standard suggests. For AWS specifically, the public <code class="language-plaintext highlighter-rouge">ip-ranges.json</code> file doesn’t provide the geographic detail that geolocation providers need. The <i class="fab fa-github"></i> <a href="https://github.com/chriselsen/AWS-Geofeed" rel="external nofollow noopener" target="_blank">AWS-Geofeed</a> project fills that gap with an RFC-compliant, automatically updated feed, and <i class="fab fa-github"></i> <a href="https://github.com/chriselsen/Geofeed-Monitor" rel="external nofollow noopener" target="_blank">Geofeed-Monitor</a> provides ongoing validation against multiple providers and routing data.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+  
+
+
+  
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+    
+      <a href="/tags/#aws" class="page__taxonomy-item p-category" rel="tag">AWS</a><span class="sep">, </span>
+    
+      <a href="/tags/#cloud" class="page__taxonomy-item p-category" rel="tag">Cloud</a><span class="sep">, </span>
+    
+      <a href="/tags/#network" class="page__taxonomy-item p-category" rel="tag">Network</a>
+    
+    </span>
+  </p>
+
+
+
+
+        
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-06-15T00:00:00-07:00">June 15, 2026</time></p>
+
+      </footer>
+
+      <section class="page__share">
+  
+    <h4 class="page__share-title">Share on</h4>
+  
+
+  <a href="https://share.joinmastodon.org/?text=IP%20Address%20Geolocation%20-%20How%20It%20Works,%20Why%20It%20Breaks,%20and%20What%20You%20Can%20Do%20About%20It%0Ahttps://www.edge-cloud.net/2026/06/15/ip-address-geolocation/" class="btn btn--mastodon" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Mastodon" rel="external nofollow noopener" target="_blank">  
+    <i class="fab fa-fw fa-mastodon" aria-hidden="true"></i><span> Mastodon</span></a>
+
+  <a href="https://bsky.app/intent/compose?text=IP+Address+Geolocation+-+How+It+Works%2C+Why+It+Breaks%2C+and+What+You+Can+Do+About+It%20https%3A%2F%2Fwww.edge-cloud.net%2F2026%2F06%2F15%2Fip-address-geolocation%2F" class="btn btn--bluesky" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Bluesky" rel="external nofollow noopener" target="_blank">
+    <i class="fab fa-fw fa-bluesky" aria-hidden="true"></i><span> Bluesky</span></a>
+
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.edge-cloud.net%2F2026%2F06%2F15%2Fip-address-geolocation%2F" class="btn btn--facebook" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Facebook" rel="external nofollow noopener" target="_blank">
+    <i class="fab fa-fw fa-facebook" aria-hidden="true"></i><span> Facebook</span></a>
+
+  <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fwww.edge-cloud.net%2F2026%2F06%2F15%2Fip-address-geolocation%2F" class="btn btn--linkedin" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on LinkedIn" rel="external nofollow noopener" target="_blank">
+    <i class="fab fa-fw fa-linkedin" aria-hidden="true"></i><span> LinkedIn</span></a>
+
+  <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.edge-cloud.net%2F2026%2F06%2F15%2Fip-address-geolocation%2F&amp;title=IP+Address+Geolocation+-+How+It+Works%2C+Why+It+Breaks%2C+and+What+You+Can+Do+About+It" class="btn btn--reddit" onclick="window.open(this.href, 'window', 'left=20,top=20,width=500,height=500,toolbar=1,resizable=0'); return false;" title="Share on Reddit" rel="external nofollow noopener" target="_blank">
+    <i class="fab fa-fw fa-reddit" aria-hidden="true"></i><span> Reddit</span></a>
+
+</section>
+
+
+      
+  <nav class="pagination">
+    
+      <a href="/2026/02/03/dx-location-details/" class="pagination--pager" title="Enhanced AWS Direct Connect Location Directory
+">Previous</a>
+    
+    
+      <a href="#" class="pagination--pager disabled">Next</a>
+    
+  </nav>
+
+    </div>
+
+    
+  </article>
+
+  
+  
+    <div class="page__related">
+      <h2 class="page__related-title">You may also enjoy</h2>
+      <div class="grid__wrapper">
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc" itemprop="headline">
+      
+        <a href="/2026/02/03/dx-location-details/" rel="permalink">Enhanced AWS Direct Connect Location Directory
+</a>
+      
+    </h2>
+    
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-02-03T00:00:00-08:00">February 3, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          6 minute read
+        
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+    <span class="page__meta-tags"></span>
+      <i class="fas fa-fw fa-tags" aria-hidden="true"></i>  
+      #AWS, #Network, #Direct-Connect
+    
+    
+    
+  </p>
+
+
+    <p class="archive__item-excerpt" itemprop="description">A searchable directory of AWS Direct Connect locations with geographic data, filtering capabilities, and automated updates
+</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc" itemprop="headline">
+      
+        <a href="/2026/01/13/aws-dx-public-vid-for-s3-only/" rel="permalink">Direct Connect Public VIF for S3 traffic only
+</a>
+      
+    </h2>
+    
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-01-13T00:00:00-08:00">January 13, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          5 minute read
+        
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+    <span class="page__meta-tags"></span>
+      <i class="fas fa-fw fa-tags" aria-hidden="true"></i>  
+      #AWS, #Network, #Direct-Connect
+    
+    
+    
+  </p>
+
+
+    <p class="archive__item-excerpt" itemprop="description">How to use a Direct Connect Public VIF solely for S3 traffic only
+</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc" itemprop="headline">
+      
+        <a href="/2023/08/20/video-bring-your-own-ip-for-amazon-vpc/" rel="permalink">Bring your own IP addresses (BYOIP) for Amazon EC2 [Video]
+</a>
+      
+    </h2>
+    
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2023-08-20T00:00:00-07:00">August 20, 2023</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          less than 1 minute read
+        
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+    <span class="page__meta-tags"></span>
+      <i class="fas fa-fw fa-tags" aria-hidden="true"></i>  
+      #AWS, #Network, #Video
+    
+    
+    
+  </p>
+
+
+    <p class="archive__item-excerpt" itemprop="description">YouTube Videos with step-by-step guide for moving IP prefixes to AWS with “Bring your own IP addresses” (BYOIP) for Amazon EC2
+</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+    <h2 class="archive__item-title no_toc" itemprop="headline">
+      
+        <a href="/2023/07/27/move-your-dns-to-route53/" rel="permalink">How to move your DNS to Amazon Route 53 [Video]
+</a>
+      
+    </h2>
+    
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2023-07-25T00:00:00-07:00">July 25, 2023</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          less than 1 minute read
+        
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+    <span class="page__meta-tags"></span>
+      <i class="fas fa-fw fa-tags" aria-hidden="true"></i>  
+      #AWS, #Network, #Route-53, #Video
+    
+    
+    
+  </p>
+
+
+    <p class="archive__item-excerpt" itemprop="description">YouTube Videos with step-by-step guide to move your DNS - both registration services and zone file - to Amazon Route 53
+</p>
+  </article>
+</div>
+
+        
+      </div>
+    </div>
+  
+  
+
+  
+
+</div>
+
+    </div>
+
+    
+      <div class="search-content">
+        <div class="search-content__inner-wrap">
+<div class="search-searchbar"></div>
+  <div class="search-hits"></div>
+</div>
+
+      </div>
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+
+        <div align="center" class="page__footer-follow">
+  <ul class="social-icons">
+    <!-- 
+      <li><strong>Follow:</strong></li>
+     -->
+
+    
+      
+        
+          <li><a href="https://mastodon.social/@chriselsen" rel="me nofollow noopener noreferrer" target="_blank">
+          
+            <i class="fab fa-fw fa-mastodon" aria-hidden="true"></i>
+          
+          Mastodon</a></li>
+        
+      
+        
+          <li><a href="https://bsky.app/profile/edge-cloud.net" rel="me nofollow noopener noreferrer" target="_blank">
+          
+            <i class="fab fa-fw fa-bluesky" aria-hidden="true"></i>
+          
+          Bluesky</a></li>
+        
+      
+        
+          <li><a href="https://www.youtube.com/@EdgeCloud" rel="me nofollow noopener noreferrer" target="_blank">
+          
+            <i class="fab fa-fw fa-youtube" aria-hidden="true"></i>
+          
+          YouTube</a></li>
+        
+      
+        
+          <li><a href="https://www.linkedin.com/in/christianelsen/" rel="me nofollow noopener noreferrer" target="_blank">
+          
+            <i class="fab fa-fw fa-linkedin" aria-hidden="true"></i>
+          
+          LinkedIn</a></li>
+        
+      
+        
+          <li><a href="https://github.com/chriselsen/" rel="me nofollow noopener noreferrer" target="_blank">
+          
+            <i class="fab fa-fw fa-github" aria-hidden="true"></i>
+          
+          Github</a></li>
+        
+      
+        
+          <li><a href="https://www.buymeacoffee.com/chriselsen/" rel="me nofollow noopener noreferrer" target="_blank">
+          
+            <svg width="1em" height="1em" viewbox="0 0 884 1279" fill="currentColor" style="vertical-align: -0.125em;" aria-hidden="true"><path d="M791.109 297.518L790.231 297.002L788.201 296.383C789.018 297.072 790.04 297.472 791.109 297.518V297.518Z"></path><path d="M791.113 297.529H791.244V297.447L791.113 297.529Z"></path><path d="M472.623 590.836C426.682 610.503 374.546 632.802 306.976 632.802C278.71 632.746 250.58 628.868 223.353 621.274L270.086 1101.08C271.74 1121.13 280.876 1139.83 295.679 1153.46C310.482 1167.09 329.87 1174.65 349.992 1174.65C349.992 1174.65 416.254 1178.09 438.365 1178.09C462.161 1178.09 533.516 1174.65 533.516 1174.65C553.636 1174.65 573.019 1167.08 587.819 1153.45C602.619 1139.82 611.752 1121.13 613.406 1101.08L663.459 570.876C641.091 563.237 618.516 558.161 593.068 558.161C549.054 558.144 513.591 573.303 472.623 590.836Z" fill="#FFDD00"></path><path d="M879.567 341.849L872.53 306.352C866.215 274.503 851.882 244.409 819.19 232.898C808.711 229.215 796.821 227.633 788.786 220.01C780.751 212.388 778.376 200.55 776.518 189.572C773.076 169.423 769.842 149.257 766.314 129.143C763.269 111.85 760.86 92.4243 752.928 76.56C742.604 55.2584 721.182 42.8009 699.88 34.559C688.965 30.4844 677.826 27.0375 666.517 24.2352C613.297 10.1947 557.342 5.03277 502.591 2.09047C436.875 -1.53577 370.983 -0.443234 305.422 5.35968C256.625 9.79894 205.229 15.1674 158.858 32.0469C141.91 38.224 124.445 45.6399 111.558 58.7341C95.7448 74.8221 90.5829 99.7026 102.128 119.765C110.336 134.012 124.239 144.078 138.985 150.737C158.192 159.317 178.251 165.846 198.829 170.215C256.126 182.879 315.471 187.851 374.007 189.968C438.887 192.586 503.87 190.464 568.44 183.618C584.408 181.863 600.347 179.758 616.257 177.304C634.995 174.43 647.022 149.928 641.499 132.859C634.891 112.453 617.134 104.538 597.055 107.618C594.095 108.082 591.153 108.512 588.193 108.942L586.06 109.252C579.257 110.113 572.455 110.915 565.653 111.661C551.601 113.175 537.515 114.414 523.394 115.378C491.768 117.58 460.057 118.595 428.363 118.647C397.219 118.647 366.058 117.769 334.983 115.722C320.805 114.793 306.661 113.611 292.552 112.177C286.134 111.506 279.733 110.801 273.333 110.009L267.241 109.235L265.917 109.046L259.602 108.134C246.697 106.189 233.792 103.953 221.025 101.251C219.737 100.965 218.584 100.249 217.758 99.2193C216.932 98.1901 216.482 96.9099 216.482 95.5903C216.482 94.2706 216.932 92.9904 217.758 91.9612C218.584 90.9319 219.737 90.2152 221.025 89.9293H221.266C232.33 87.5721 243.479 85.5589 254.663 83.8038C258.392 83.2188 262.131 82.6453 265.882 82.0832H265.985C272.988 81.6186 280.026 80.3625 286.994 79.5366C347.624 73.2302 408.614 71.0801 469.538 73.1014C499.115 73.9618 528.676 75.6996 558.116 78.6935C564.448 79.3474 570.746 80.0357 577.043 80.8099C579.452 81.1025 581.878 81.4465 584.305 81.7391L589.191 82.4445C603.438 84.5667 617.61 87.1419 631.708 90.1703C652.597 94.7128 679.422 96.1925 688.713 119.077C691.673 126.338 693.015 134.408 694.649 142.03L696.731 151.752C696.786 151.926 696.826 152.105 696.852 152.285C701.773 175.227 706.7 198.169 711.632 221.111C711.994 222.806 712.002 224.557 711.657 226.255C711.312 227.954 710.621 229.562 709.626 230.982C708.632 232.401 707.355 233.6 705.877 234.504C704.398 235.408 702.75 235.997 701.033 236.236H700.895L697.884 236.649L694.908 237.044C685.478 238.272 676.038 239.419 666.586 240.486C647.968 242.608 629.322 244.443 610.648 245.992C573.539 249.077 536.356 251.102 499.098 252.066C480.114 252.57 461.135 252.806 442.162 252.771C366.643 252.712 291.189 248.322 216.173 239.625C208.051 238.662 199.93 237.629 191.808 236.58C198.106 237.389 187.231 235.96 185.029 235.651C179.867 234.928 174.705 234.177 169.543 233.397C152.216 230.798 134.993 227.598 117.7 224.793C96.7944 221.352 76.8005 223.073 57.8906 233.397C42.3685 241.891 29.8055 254.916 21.8776 270.735C13.7217 287.597 11.2956 305.956 7.64786 324.075C4.00009 342.193 -1.67805 361.688 0.472751 380.288C5.10128 420.431 33.165 453.054 73.5313 460.35C111.506 467.232 149.687 472.807 187.971 477.556C338.361 495.975 490.294 498.178 641.155 484.129C653.44 482.982 665.708 481.732 677.959 480.378C681.786 479.958 685.658 480.398 689.292 481.668C692.926 482.938 696.23 485.005 698.962 487.717C701.694 490.429 703.784 493.718 705.08 497.342C706.377 500.967 706.846 504.836 706.453 508.665L702.633 545.797C694.936 620.828 687.239 695.854 679.542 770.874C671.513 849.657 663.431 928.434 655.298 1007.2C653.004 1029.39 650.71 1051.57 648.416 1073.74C646.213 1095.58 645.904 1118.1 641.757 1139.68C635.218 1173.61 612.248 1194.45 578.73 1202.07C548.022 1209.06 516.652 1212.73 485.161 1213.01C450.249 1213.2 415.355 1211.65 380.443 1211.84C343.173 1212.05 297.525 1208.61 268.756 1180.87C243.479 1156.51 239.986 1118.36 236.545 1085.37C231.957 1041.7 227.409 998.039 222.9 954.381L197.607 711.615L181.244 554.538C180.968 551.94 180.693 549.376 180.435 546.76C178.473 528.023 165.207 509.681 144.301 510.627C126.407 511.418 106.069 526.629 108.168 546.76L120.298 663.214L145.385 904.104C152.532 972.528 159.661 1040.96 166.773 1109.41C168.15 1122.52 169.44 1135.67 170.885 1148.78C178.749 1220.43 233.465 1259.04 301.224 1269.91C340.799 1276.28 381.337 1277.59 421.497 1278.24C472.979 1279.07 524.977 1281.05 575.615 1271.72C650.653 1257.95 706.952 1207.85 714.987 1130.13C717.282 1107.69 719.576 1085.25 721.87 1062.8C729.498 988.559 737.115 914.313 744.72 840.061L769.601 597.451L781.009 486.263C781.577 480.749 783.905 475.565 787.649 471.478C791.392 467.391 796.352 464.617 801.794 463.567C823.25 459.386 843.761 452.245 859.023 435.916C883.318 409.918 888.153 376.021 879.567 341.849Z"></path></svg>
+          
+          Buy me a coffee</a></li>
+        
+      
+        
+          <li><a href="https://www.paypal.com/paypalme/christianelsen" rel="me nofollow noopener noreferrer" target="_blank">
+          
+            <i class="fab fa-fw fa-paypal" style="color: #253B80;" aria-hidden="true"></i>
+          
+          PayPal Me</a></li>
+        
+      
+    
+
+    
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+<div align="center" class="page__footer-copyright">© 2013 - 2026 Christian Elsen. <a href="/terms/">Terms &amp; Privacy Policy</a>.</div>
+
+      </footer>
+    </div>
+
+    <aside class="sidebar__top">
+      <a href="#"> <i class="fas fa-angle-double-up fa-2x"></i></a>
+    </aside>
+
+    
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/main.min.js"></script>
+  <script src="/assets/js/lazysizes.min.js"></script>
+
+  
+
+
+
+<script src="/assets/js/lazysizes.min.js"></script>
+
+<script>
+const loadSearch = function() {
+  const loadCSS = function(src) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = src;
+    document.head.appendChild(link);
+  };
+
+  var script = document.createElement('script');
+  script.src = "https://cdn.jsdelivr.net/npm/instantsearch.js@2.10.4/dist/instantsearch.min.js";
+  script.addEventListener("load", function() {
+    const search = instantsearch({
+      appId: '5XVQIGEDJ8',
+      apiKey: '4e0733cbaacd194a6cf59b61024f966f',
+      indexName: 'edge-cloud-net',
+      searchParameters: {
+        restrictSearchableAttributes: ['title', 'content']
+      }
+    });
+
+    const hitTemplate = function(hit) {
+      const url = hit.url;
+      const hightlight = hit._highlightResult;
+      const title = hightlight.title && hightlight.title.value  || "";
+      const content = hightlight.html && hightlight.html.value  || "";
+
+      return `
+        <div class="list__item">
+          <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+            <h2 class="archive__item-title" itemprop="headline"><a href="${url}">${title}</a></h2>
+            <div class="archive__item-excerpt" itemprop="description">${content}</div>
+          </article>
+        </div>
+      `;
+    }
+
+    search.addWidget(
+      instantsearch.widgets.searchBox({
+        container: '.search-searchbar',
+        poweredBy: true,
+        placeholder: 'Enter your search term...'
+      })
+    );
+    search.addWidget(
+      instantsearch.widgets.hits({
+        container: '.search-hits',
+        templates: {
+          item: hitTemplate,
+          empty: 'No results',
+        }
+      })
+    );
+
+    if (!search.started) {
+      search.start();
+    }
+  });
+  document.body.appendChild(script);
+
+  loadCSS("https://cdn.jsdelivr.net/npm/instantsearch.js@2.10.4/dist/instantsearch.min.css");
+  loadCSS("https://cdn.jsdelivr.net/npm/instantsearch.js@2.10.4/dist/instantsearch-theme-algolia.min.css");
+};
+
+$(document).ready(function() {
+  var scriptLoaded = false;
+  $(".search__toggle").on("click", function() {
+    if (!scriptLoaded) {
+      loadSearch();
+      scriptLoaded = true;
+    }
+  });
+});
+</script>
+
+
+
+
+    <script>
+  'use strict';
+
+  (function() {
+    var commentContainer = document.querySelector('#utterances-comments');
+
+    if (!commentContainer) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.setAttribute('src', 'https://utteranc.es/client.js');
+    script.setAttribute('repo', 'edge-cloud/www.edge-cloud.net');
+    script.setAttribute('issue-term', 'pathname');
+    
+    script.setAttribute('theme', 'github-light');
+    script.setAttribute('crossorigin', 'anonymous');
+
+    commentContainer.appendChild(script);
+  })();
+</script>
+
+  
+
+
+
+
+
+  </body>
+</html>
